@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="DineSpot - Explore our menu, check table availability and reserve your perfect dining spot.">
+
+    <title>DineSpot | Restaurant Table Reservation</title>
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header id="top" class="site-header">
+
+        <a href="#home" class="logo">DineSpot</a>
+
+        <nav class="navbar" aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reserve">Reserve</a></li>
+                <li><a href="#reservations">My Reservations</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+
+        <button type="button" id="theme-toggle">
+            Dark mode
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- ================= HOME ================= -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-subtitle">Welcome to DineSpot</p>
+
+                <h1>Every Table Tells a Story.</h1>
+
+                <p>
+                    Discover delicious flavours, choose your
+                    favourite table and enjoy an unforgettable
+                    dining experience.
+                </p>
+
+                <a href="#reserve" class="primary-button">
+                    Reserve a Table
+                </a>
+
+            </div>
+
+            <div class="opening-hours">
+
+                <h2>Opening Hours</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Session</th>
+                            <th scope="col">Timing</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row">Lunch</th>
+                            <td>12:00 PM - 3:00 PM</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Dinner</th>
+                            <td>7:00 PM - 11:00 PM</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ================= MENU ================= -->
+
+        
+<section id="menu" class="menu-section">
+
+    <h2>Explore Our Menu</h2>
+
+    <p>Discover a world of flavours, crafted with care.</p>
+
+    <!-- Category Filters -->
+    <div class="menu-filters" role="group"
+         aria-label="Menu categories">
+
+        <button type="button" class="category-btn active"
+                data-category="All" aria-pressed="true">
+            All
+        </button>
+
+        <button type="button" class="category-btn"
+                data-category="Starters" aria-pressed="false">
+            Starters
+        </button>
+
+        <button type="button" class="category-btn"
+                data-category="Main Course" aria-pressed="false">
+            Main Course
+        </button>
+
+        <button type="button" class="category-btn"
+                data-category="Breads &amp; Rice" aria-pressed="false">
+            Breads &amp; Rice
+        </button>
+
+        <button type="button" class="category-btn"
+                data-category="Desserts" aria-pressed="false">
+            Desserts
+        </button>
+
+        <button type="button" class="category-btn"
+                data-category="Beverages" aria-pressed="false">
+            Beverages
+        </button>
+
+    </div>
+
+    <!-- Vegetarian Filter -->
+    <div class="veg-filter">
+
+        <input type="checkbox" id="veg-only">
+
+        <label for="veg-only">Veg only</label>
+
+    </div>
+
+    <!-- Loading Message -->
+    <p id="menu-loading" role="status">
+        Loading menu...
+    </p>
+
+    <!-- Dynamic Menu Cards -->
+    <div id="menu-grid" class="menu-grid"></div>
+
+    <!-- Empty State -->
+    <div id="menu-empty" hidden>
+
+        <p>No dishes match your selection.</p>
+
+        <button type="button" id="clear-filters">
+            Clear filters
+        </button>
+
+    </div>
+
+</section>
+
+
+        <!-- ================= RESERVE ================= -->
+
+       
+<section id="reserve" class="reservation-section">
+
+    <h2>Reserve Your Table</h2>
+
+    <p>Find the perfect spot for your dining experience.</p>
+
+    <!-- Availability Form -->
+    <form id="availability-form" class="availability-bar">
+
+        <div class="form-group">
+            <label for="booking-date">Select Date</label>
+            <input type="date" id="booking-date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="booking-time">Select Time</label>
+            <select id="booking-time" required>
+                <option value="">Choose a time</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="party-size">Number of Guests</label>
+            <input type="number" id="party-size"
+                   min="1" max="12" step="1"
+                   value="2" required>
+        </div>
+
+        <button type="submit" id="check-availability">
+            Check Availability
+        </button>
+
+    </form>
+
+    <!-- Reservation Layout -->
+    <div class="reservation-layout">
+
+        <!-- Restaurant Floor Plan -->
+        <div class="floor-plan-container">
+
+            <h3>Choose Your Table</h3>
+
+            <!-- Seating Area Filter -->
+            <div class="area-filter">
+
+                <label for="seating-area">Seating Area</label>
+
+                <select id="seating-area">
+                    <option value="All">All Areas</option>
+                    <option value="Indoor">Indoor</option>
+                    <option value="Outdoor">Outdoor</option>
+                    <option value="Private Room">
+                        Private Room
+                    </option>
+                </select>
+
+            </div>
+
+            <!-- Table Status Legend -->
+            <div class="table-legend">
+
+                <span class="legend-available">
+                    Available
+                </span>
+
+                <span class="legend-reserved">
+                    Reserved
+                </span>
+
+                <span class="legend-small">
+                    Too Small
+                </span>
+
+            </div>
+
+            <!-- Availability Count -->
+            <p id="availability-count" role="status">
+                Select your dining preferences.
+            </p>
+
+            <!-- Loading Message -->
+            <p id="tables-loading" role="status" hidden>
+                Loading tables...
+            </p>
+
+            <!-- Dynamic Restaurant Tables -->
+            <div id="floor-plan" class="floor-plan"></div>
+
+        </div>
+
+        <!-- Reservation Form Container -->
+        
+<div class="reservation-form-container">
+
+    <h3>Reservation Details</h3>
+
+    <p>Please select an available table to continue.</p>
+
+    <form id="reservation-form">
+
+        <!-- Guest Name -->
+        <div class="form-group">
+            <label for="guest-name">Guest Name *</label>
+
+            <input type="text" id="guest-name"
+                   name="guestName"
+                   placeholder="Enter your full name"
+                   minlength="3" maxlength="50"
+                   pattern="[A-Za-z ]{3,50}"
+                   autocomplete="name" required
+                   aria-describedby="name-error">
+
+            <small class="field-error" id="name-error"></small>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+            <label for="guest-phone">Phone Number *</label>
+
+            <input type="tel" id="guest-phone"
+                   name="phone"
+                   placeholder="Enter 10-digit mobile number"
+                   pattern="[6-9][0-9]{9}"
+                   maxlength="10"
+                   autocomplete="tel" required
+                   aria-describedby="phone-error">
+
+            <small class="field-error" id="phone-error"></small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label for="guest-email">Email Address *</label>
+
+            <input type="email" id="guest-email"
+                   name="email"
+                   placeholder="example@email.com"
+                   autocomplete="email" required
+                   aria-describedby="email-error">
+
+            <small class="field-error" id="email-error"></small>
+        </div>
+
+        <!-- Reservation Date -->
+        <div class="form-group">
+            <label for="reservation-date">Date *</label>
+
+            <input type="date" id="reservation-date"
+                   name="date" required
+                   aria-describedby="date-error">
+
+            <small class="field-error" id="date-error"></small>
+        </div>
+
+        <!-- Reservation Time -->
+        <div class="form-group">
+            <label for="reservation-time">Time *</label>
+
+            <select id="reservation-time" name="time"
+                    required aria-describedby="time-error">
+
+                <option value="">Select time</option>
+
+            </select>
+
+            <small class="field-error" id="time-error"></small>
+        </div>
+
+        <!-- Party Size -->
+        <div class="form-group">
+            <label for="reservation-party">Party Size *</label>
+
+            <input type="number" id="reservation-party"
+                   name="partySize"
+                   min="1" max="12" step="1" required
+                   aria-describedby="party-error">
+
+            <small class="field-error" id="party-error"></small>
+        </div>
+
+        <!-- Selected Table -->
+        <div class="form-group">
+            <label for="selected-table">Selected Table *</label>
+
+            <input type="text" id="selected-table"
+                   name="table"
+                   placeholder="Choose a table from the floor plan"
+                   readonly aria-describedby="table-error">
+
+            <small class="field-error" id="table-error"></small>
+        </div>
+
+        <!-- Occasion -->
+        <div class="form-group">
+            <label for="occasion">Occasion (Optional)</label>
+
+            <select id="occasion" name="occasion">
+
+                <option value="None">None</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Anniversary">Anniversary</option>
+                <option value="Business">Business</option>
+
+            </select>
+        </div>
+
+        <!-- Special Requests -->
+        <div class="form-group">
+            <label for="special-requests">
+                Special Requests (Optional)
+            </label>
+
+            <textarea id="special-requests"
+                      name="specialRequests"
+                      rows="4" maxlength="150"
+                      placeholder="Any special requirements?"
+                      aria-describedby="character-count"></textarea>
+
+            <small id="character-count">
+                0 / 150 characters
+            </small>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="confirm-reservation"
+                class="primary-button" disabled>
+
+            Confirm Reservation
+
+        </button>
+
+    </form>
+
+    <!-- Reservation Success Message -->
+    <div id="reservation-success" role="status" hidden>
+
+        <h3>Reservation Successful!</h3>
+
+        <p>
+            Your reservation code:
+            <strong id="reservation-code"></strong>
+        </p>
+
+    </div>
+
+</div>
+
+
+    </div>
+
+</section>
+
+
+        <!-- ================= MY RESERVATIONS ================= -->
+
+        
+<section id="reservations" class="reservations-section">
+
+    <h2>My Reservations</h2>
+
+    <p>View and manage your table reservations.</p>
+
+    <!-- Reservation Table -->
+    <div class="table-wrapper" tabindex="0"
+         role="region" aria-label="Reservation records">
+
+        <table id="reservations-table">
+
+            <caption>Your dining reservations</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">Code</th>
+                    <th scope="col">Guest</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Party Size</th>
+                    <th scope="col">Table</th>
+                    <th scope="col">Area</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="reservations-body">
+
+                <tr>
+                    <td colspan="9">
+                        No reservations yet
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="reservation-note">
+        Note: Reservations are stored temporarily
+        and will reset when the page is refreshed.
+    </p>
+
+</section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        
+<section id="about" class="about-section">
+
+    <h2>About DineSpot</h2>
+
+    <div class="about-content">
+
+        <!-- Restaurant Story -->
+        <article class="restaurant-story">
+
+            <h3>Our Story</h3>
+
+            <p>
+                At DineSpot, we believe that every meal
+                is an opportunity to create beautiful memories.
+            </p>
+
+            <p>
+                We bring together delicious flavours,
+                elegant surroundings and warm hospitality
+                to make every dining experience special.
+            </p>
+
+            <p>
+                Whether it is a family gathering,
+                a romantic dinner or a business meeting,
+                we have the perfect table waiting for you.
+            </p>
+
+        </article>
+
+        <!-- Chef Welcome Video -->
+        <div class="chef-video">
+
+            <h3>A Welcome from Our Chef</h3>
+
+            <iframe
+                id="chef-video"
+                src="about:blank"
+                title="DineSpot Chef Welcome Video"
+                width="560"
+                height="315"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <!-- Restaurant Address -->
+        <div class="restaurant-address">
+
+            <h3>Visit Us</h3>
+
+            <address>
+                DineSpot Restaurant<br>
+                Coimbatore, Tamil Nadu<br>
+                India
+            </address>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="site-footer">
+
+        <p>&copy; 2027 DineSpot. All rights reserved.</p>
+
+        <div class="error-control">
+            <input type="checkbox" id="simulate-error">
+
+            <label for="simulate-error">
+                Simulate server error
+            </label>
+        </div>
+
+        <a href="#top">Back to Top</a>
+
+    </footer>
+    <!-- Toast Notification Container -->
+<div id="toast-container"
+     class="toast-container"
+     aria-live="polite"
+     aria-atomic="true">
+</div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/reservation.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</body>
+
+</html>
