@@ -1,0 +1,193 @@
+
+/* =================================
+   DineSpot - Responsive Styles
+   Mobile-First Approach
+   ================================= */
+
+/* Small Mobile Devices */
+
+@media (max-width: 599px) {
+
+    .site-header {
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+    }
+
+    .logo {
+        font-size: var(--font-xl);
+    }
+    .logo img {
+    width: 140px;
+    height: auto;
+}
+
+    .nav-links {
+        gap: var(--space-sm);
+    }
+
+    .nav-links a {
+        font-size: var(--font-xs);
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+
+    .hero h1 {
+        font-size: var(--font-2xl);
+    }
+
+    main > section {
+        padding: var(--space-xl) var(--space-md);
+    }
+
+    .availability-bar,
+    .floor-plan-container,
+    .reservation-form-container {
+        padding: var(--space-md);
+    }
+
+    .category-btn {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    #confirm-reservation,
+    #check-availability {
+        width: 100%;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* Tablets - 600px and Above */
+
+@media (min-width: 600px) {
+
+    main > section {
+        padding: var(--space-3xl) var(--space-xl);
+    }
+
+    .hero h1 {
+        font-size: var(--font-3xl);
+    }
+
+    .availability-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #reservation-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #reservation-form .form-group:has(#guest-name),
+    #reservation-form .form-group:has(#guest-email),
+    #reservation-form .form-group:has(#special-requests),
+    #confirm-reservation {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* Desktop - 900px and Above */
+
+@media (min-width: 900px) {
+
+    .site-header {
+        flex-wrap: nowrap;
+        padding: var(--space-md) var(--space-xl);
+    }
+
+    .navbar {
+        order: 0;
+        width: auto;
+    }
+
+    .nav-links {
+        gap: var(--space-lg);
+    }
+
+    main > section {
+        scroll-margin-top: 100px;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .hero h1 {
+        font-size: var(--font-4xl);
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .availability-bar {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr)) auto;
+    }
+
+    .reservation-layout {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        grid-template-areas: "floor form";
+        align-items: start;
+    }
+
+    .about-content {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        align-items: center;
+    }
+
+    .restaurant-address {
+        grid-column: 1 / -1;
+    }
+
+    .site-footer {
+        justify-content: space-between;
+    }
+}
+
+
+/* Large Desktop - 1200px and Above */
+
+@media (min-width: 1200px) {
+
+    .site-header {
+        padding-inline:
+            max(2rem, calc((100% - var(--container-width)) / 2));
+    }
+
+    .nav-links {
+        gap: var(--space-xl);
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .reservation-layout {
+        grid-template-columns:
+            minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+
+    .hero-content {
+        max-width: 850px;
+    }
+
+    .hero {
+        gap: var(--space-2xl);
+    }
+}

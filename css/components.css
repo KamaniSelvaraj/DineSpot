@@ -1,0 +1,495 @@
+
+/* =================================
+   DineSpot - Component Styles
+   ================================= */
+
+/* Primary Buttons */
+
+.primary-button,
+#check-availability,
+#clear-filters {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-lg);
+
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-md);
+
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.primary-button:hover:not(:disabled),
+#check-availability:hover:not(:disabled),
+#clear-filters:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+}
+
+.hero .primary-button {
+    padding: var(--space-md) var(--space-xl);
+    margin-top: var(--space-sm);
+}
+
+/* Theme Toggle Button */
+
+#theme-toggle {
+    padding: var(--space-sm) var(--space-md);
+
+    background-color: transparent;
+    color: var(--color-secondary);
+
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    transition: var(--transition-fast);
+}
+
+#theme-toggle:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+/* Menu Category Buttons */
+
+.category-btn {
+    padding: var(--space-sm) var(--space-lg);
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
+
+    font-size: var(--font-sm);
+    transition: var(--transition-fast);
+}
+
+.category-btn:hover {
+    border-color: var(--color-secondary);
+}
+
+.category-btn.active {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    border-color: var(--color-secondary);
+    font-weight: 600;
+}
+
+/* Checkboxes */
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-secondary);
+    cursor: pointer;
+}
+
+/* Menu Cards */
+
+.menu-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.menu-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.menu-card-content {
+    padding: var(--space-lg);
+}
+
+.menu-card h3 {
+    font-size: var(--font-lg);
+}
+
+.menu-card p {
+    color: var(--color-muted);
+    font-size: var(--font-sm);
+}
+
+.menu-price {
+    color: var(--color-accent-text);
+    font-size: var(--font-lg);
+    font-weight: 600;
+}
+
+/* Vegetarian and Non-Vegetarian Tags */
+
+.food-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-xs);
+    font-weight: 500;
+}
+
+.food-tag::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+}
+
+.food-tag.veg {
+    color: var(--color-success);
+}
+
+.food-tag.veg::before {
+    background-color: var(--color-success);
+}
+
+.food-tag.non-veg {
+    color: var(--color-error);
+}
+
+.food-tag.non-veg::before {
+    background-color: var(--color-error);
+}
+
+/* Form Labels */
+
+.form-group label,
+.area-filter label {
+    font-size: var(--font-sm);
+    font-weight: 500;
+}
+
+/* Form Inputs */
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: var(--space-sm) var(--space-md);
+
+    background-color: var(--color-bg);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition: border-color var(--transition-fast);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-secondary);
+}
+
+input[readonly] {
+    border-style: dashed;
+    cursor: default;
+}
+
+#character-count {
+    color: var(--color-muted);
+    text-align: right;
+    font-size: var(--font-xs);
+}
+
+/* Validation Errors */
+
+.field-error {
+    color: var(--color-error);
+    font-size: var(--font-xs);
+}
+
+.field-error:empty {
+    display: none;
+}
+
+[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+/* Floor Plan Area */
+
+.seating-section {
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.seating-section h4 {
+    margin-bottom: var(--space-md);
+    color: var(--color-accent-text);
+}
+
+.table-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 100px), 1fr));
+    gap: var(--space-sm);
+}
+
+/* Restaurant Table Cards */
+
+.table-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+
+    min-height: 100px;
+    padding: var(--space-sm);
+
+    background-color: var(--color-bg);
+    color: var(--color-text);
+
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition: var(--transition-fast);
+}
+
+.table-card.available {
+    border-color: var(--color-success);
+}
+
+.table-card.available:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.table-card.reserved {
+    border-color: var(--color-error);
+    cursor: not-allowed;
+}
+
+.table-card.too-small {
+    border-color: var(--color-unavailable);
+    cursor: not-allowed;
+}
+
+.table-card.selected {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    border-color: var(--color-accent-text);
+    box-shadow: var(--shadow-md);
+}
+
+.table-number {
+    font-weight: 600;
+}
+
+.table-seats,
+.table-status {
+    font-size: var(--font-xs);
+}
+
+/* Table Status Legend */
+
+.table-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-xs);
+}
+
+.table-legend span::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+}
+
+.legend-available::before {
+    background-color: var(--color-success);
+}
+
+.legend-reserved::before {
+    background-color: var(--color-error);
+}
+
+.legend-small::before {
+    background-color: var(--color-unavailable);
+}
+
+/* Reservation Records */
+
+#reservations-table {
+    background-color: var(--color-surface);
+    font-size: var(--font-sm);
+}
+
+#reservations-table caption {
+    padding: var(--space-md);
+    color: var(--color-muted);
+}
+
+#reservations-table thead {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+}
+
+#reservations-table th,
+#reservations-table td {
+    padding: var(--space-md);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+#reservations-table td[colspan] {
+    text-align: center;
+    color: var(--color-muted);
+    padding: var(--space-xl);
+}
+
+.status-confirmed {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+.status-cancelled {
+    color: var(--color-error);
+    font-weight: 600;
+}
+
+/* Cancellation Buttons */
+
+.cancel-button,
+.confirm-cancel,
+.reject-cancel {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-error);
+}
+
+.cancel-button:hover,
+.confirm-cancel:hover {
+    background-color: var(--color-error);
+    color: var(--color-surface);
+}
+
+.reject-cancel {
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+/* Reservation Success Message */
+
+#reservation-success {
+    margin-top: var(--space-lg);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+#reservation-success h3,
+#reservation-code {
+    color: var(--color-success);
+}
+
+/* Loading and Empty States */
+
+#menu-loading,
+#tables-loading,
+#menu-empty {
+    padding: var(--space-xl);
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.reservation-note {
+    margin-top: var(--space-md);
+    font-size: var(--font-xs);
+}
+
+/* About Section Components */
+
+.restaurant-story,
+.restaurant-address {
+    padding: var(--space-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+}
+
+.chef-video iframe {
+    border-radius: var(--radius-lg);
+    background-color: var(--color-charcoal);
+}
+
+/* Toast Notifications */
+
+.toast-container {
+    position: fixed;
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    z-index: var(--z-toast);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+
+    width: calc(100% - 3rem);
+    max-width: 350px;
+}
+
+.toast {
+    padding: var(--space-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border-left: 5px solid var(--color-secondary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+
+    overflow-wrap: anywhere;
+}
+
+.toast.success {
+    border-left-color: var(--color-success);
+}
+
+.toast.warning {
+    border-left-color: var(--color-warning);
+}
+
+.toast.error {
+    border-left-color: var(--color-error);
+}
+.video-credit {
+    font-size: var(--font-xs);
+    color: var(--color-muted);
+    text-align: center;
+    margin-top: var(--space-sm);
+}

@@ -1,0 +1,335 @@
+
+/* =================================
+   DineSpot - Layout Styles
+   ================================= */
+
+/* Sticky Header */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+
+    padding: var(--space-md) var(--space-lg);
+    background-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+/* Logo */
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: var(--font-2xl);
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+/* Navigation */
+
+.navbar {
+    order: 3;
+    width: 100%;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.nav-links a {
+    color: var(--color-ivory);
+    font-size: var(--font-sm);
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--color-secondary);
+}
+
+/* Common Section Layout */
+
+main > section {
+    padding: var(--space-3xl) var(--space-md);
+    scroll-margin-top: 160px;
+}
+
+main > section:not(.hero) {
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+main > section:not(.hero) > h2 {
+    text-align: center;
+}
+
+main > section:not(.hero) > p {
+    text-align: center;
+    color: var(--color-muted);
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-xl);
+
+    background-color: var(--color-primary);
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.50),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("../assets/images/restaurant-hero.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--color-ivory);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-subtitle {
+    color: var(--color-secondary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: var(--font-sm);
+}
+
+.hero h1 {
+    font-size: var(--font-3xl);
+    margin-bottom: var(--space-lg);
+    color: var(--color-ivory);
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+.opening-hours {
+    width: 100%;
+    max-width: 450px;
+    padding: var(--space-lg);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.opening-hours {
+    width: 100%;
+    max-width: 450px;
+    padding: var(--space-lg);
+
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+
+    color: var(--color-ivory);
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.opening-hours th,
+.opening-hours td {
+    padding: var(--space-sm);
+}
+
+/* Menu Filters */
+
+.menu-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.veg-filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+}
+
+/* Menu Card Grid */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+
+    gap: var(--space-lg);
+}
+
+/* Availability Controls */
+
+.availability-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+
+    padding: var(--space-lg);
+    margin-bottom: var(--space-xl);
+
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Reservation Layout */
+
+.reservation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+        "floor"
+        "form";
+
+    gap: var(--space-xl);
+}
+
+.floor-plan-container {
+    grid-area: floor;
+    min-width: 0;
+}
+
+.reservation-form-container {
+    grid-area: form;
+    min-width: 0;
+}
+
+.floor-plan-container,
+.reservation-form-container {
+    padding: var(--space-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Floor Plan */
+
+.floor-plan {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.area-filter {
+    margin-bottom: var(--space-md);
+}
+
+.table-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-block: var(--space-md);
+}
+
+/* Form Layout */
+
+#reservation-form {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+
+/* Reservation Table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+}
+
+#reservations-table {
+    min-width: 850px;
+}
+
+/* About Section */
+
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+}
+
+.chef-video iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.restaurant-address {
+    text-align: center;
+}
+
+/* Footer */
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+
+    padding: var(--space-xl) var(--space-md);
+    background-color: var(--color-primary);
+    color: var(--color-ivory);
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: var(--color-secondary);
+}
+
+.error-control {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+.logo span {
+    font-family: var(--font-heading);
+    color: var(--color-secondary);
+}
